@@ -4,6 +4,11 @@
 .clwb/*
 MODULE.bazel.lock
 
+# CMake
+/build/
+/cmake-build-*/
+compile_commands.json
+
 # --> IDE
 # CLion
 .idea/*
