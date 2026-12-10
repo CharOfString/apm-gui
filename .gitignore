@@ -1,0 +1,8 @@
+# --> Build systems
+# Bazel
+/bazel-*
+MODULE.bazel.lock
+
+# --> IDE
+# CLion
+.idea/*
