@@ -1,0 +1,78 @@
+#!/usr/bin/env sh
+# Push to all configured git remotes and auto-track new branches on first push.
+
+remote_name="$1"
+remote_url="$2"
+
+current_branch=$(git symbolic-ref --short -q HEAD 2>/dev/null || true)
+refspecs=""
+newline='
+'
+
+while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
+  [ -z "$local_ref" ] && continue
+
+  # If pushing the current branch for the first time without an upstream,
+  # configure upstream tracking (covers explicit `git push <remote> <branch>`
+  # in addition to `push.autoSetupRemote = true` for bare `git push`).
+  if [ -n "$current_branch" ] && [ "$local_ref" = "refs/heads/$current_branch" ]; then
+    if ! git rev-parse --abbrev-ref --symbolic-full-name "@{u}" >/dev/null 2>&1; then
+      if git remote | grep -Fxq "$remote_name"; then
+        git config "branch.$current_branch.remote" "$remote_name"
+        git config "branch.$current_branch.merge" "$remote_ref"
+        echo "[pre-push] Auto-tracking '$current_branch' -> '$remote_name/${remote_ref#refs/heads/}'"
+      fi
+    fi
+  fi
+
+  case "$local_oid" in
+    *[!0]*)
+      force_prefix=""
+      case "$remote_oid" in
+        *[!0]*)
+          if git cat-file -e "${remote_oid}^{commit}" 2>/dev/null; then
+            if ! git merge-base --is-ancestor "$remote_oid" "$local_oid" 2>/dev/null; then
+              force_prefix="+"
+            fi
+          fi
+          ;;
+      esac
+      refspecs="${refspecs}${force_prefix}${local_ref}:${remote_ref}${newline}"
+      ;;
+    *)
+      refspecs="${refspecs}:${remote_ref}${newline}"
+      ;;
+  esac
+done
+
+if [ -z "$refspecs" ]; then
+  exit 0
+fi
+
+old_ifs=$IFS
+IFS=$newline
+set -f
+# shellcheck disable=SC2086
+set -- $refspecs
+set +f
+IFS=$old_ifs
+
+failed=0
+for remote in $(git remote); do
+  if [ "$remote" = "$remote_name" ]; then
+    continue
+  fi
+
+  push_url=$(git remote get-url --push "$remote" 2>/dev/null || true)
+  if [ -n "$remote_url" ] && [ "$push_url" = "$remote_url" ]; then
+    continue
+  fi
+
+  echo "[pre-push] Syncing to remote '$remote'..."
+  if ! HUSKY=0 git push --no-verify "$remote" "$@"; then
+    echo "[pre-push] Failed to push to remote '$remote'." >&2
+    failed=1
+  fi
+done
+
+exit "$failed"

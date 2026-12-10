@@ -6,3 +6,7 @@ MODULE.bazel.lock
 # --> IDE
 # CLion
 .idea/*
+
+# --> Tooling
+# NodeJS
+node_modules/

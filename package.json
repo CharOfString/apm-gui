@@ -1,0 +1,10 @@
+{
+  "name": "apm-gui",
+  "private": true,
+  "scripts": {
+    "prepare": "husky && git config push.autoSetupRemote true"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
