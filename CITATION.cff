@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: APM-GUI
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: CharOfString
+    email: root@charofstring.cc
+repository-code: "https://jihulab.com/CharOfString/apm-gui"
+url: "https://jihulab.com/CharOfString/apm-gui"
+abstract: "GUI frontend for Amber Package Manager."
+keywords:
+  - amber-package-manager
+  - apm
+  - qt6
+  - gxtk7
+  - gxde
+license: GPL-3.0-or-later
+version: 0.1.0
+date-released: "2026-12-10"
