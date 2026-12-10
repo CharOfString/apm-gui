@@ -1,6 +1,7 @@
 {
   "name": "apm-gui",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "prepare": "husky && git config push.autoSetupRemote true"
   },

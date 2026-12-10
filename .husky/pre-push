@@ -1,8 +1,66 @@
 #!/usr/bin/env sh
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# -----------------------------------------------------------------------------
 # Push to all configured git remotes and auto-track new branches on first push.
 
 remote_name="$1"
 remote_url="$2"
+
+_log() {
+  level="$1"
+  color="$2"
+  fd="$3"
+  component="$4"
+  shift 4
+
+  use_color=0
+  if [ -z "${NO_COLOR:-}" ]; then
+    if [ "${FORCE_COLOR:-0}" = "1" ] || { [ "$fd" = "1" ] && [ -t 1 ]; } || { [ "$fd" = "2" ] && [ -t 2 ]; }; then
+      use_color=1
+    fi
+  fi
+
+  if [ "$use_color" = "1" ]; then
+    if [ "$level" = "OK" ]; then
+      tag=$(printf ' \033[%sm%s\033[0m ' "$color" "$level")
+    else
+      tag=$(printf '\033[%sm%s\033[0m' "$color" "$level")
+    fi
+  else
+    if [ "$level" = "OK" ]; then
+      tag=" OK "
+    else
+      tag="$level"
+    fi
+  fi
+
+  if [ "$fd" = "2" ]; then
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*" >&2
+  else
+    printf '[%s] %s: %s\n' "$tag" "$component" "$*"
+  fi
+}
+
+log_info()  { _log "INFO"  "1;34" 1 "$@"; }
+log_ok()    { _log "OK"    "1;32" 1 "$@"; }
+log_warn()  { _log "WARN"  "1;33" 2 "$@"; }
+log_error() { _log "ERROR" "1;31" 2 "$@"; }
+
+log_info PrePush "Starting to read ref updates for remote '${remote_name}'..."
 
 current_branch=$(git symbolic-ref --short -q HEAD 2>/dev/null || true)
 refspecs=""
@@ -18,9 +76,10 @@ while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
   if [ -n "$current_branch" ] && [ "$local_ref" = "refs/heads/$current_branch" ]; then
     if ! git rev-parse --abbrev-ref --symbolic-full-name "@{u}" >/dev/null 2>&1; then
       if git remote | grep -Fxq "$remote_name"; then
+        log_info PrePush "Starting to configure upstream tracking for '${current_branch}'..."
         git config "branch.$current_branch.remote" "$remote_name"
         git config "branch.$current_branch.merge" "$remote_ref"
-        echo "[pre-push] Auto-tracking '$current_branch' -> '$remote_name/${remote_ref#refs/heads/}'"
+        log_ok PrePush "Tracking '${current_branch}' -> '${remote_name}/${remote_ref#refs/heads/}'"
       fi
     fi
   fi
@@ -46,6 +105,7 @@ while IFS=' ' read -r local_ref local_oid remote_ref remote_oid; do
 done
 
 if [ -z "$refspecs" ]; then
+  log_info PrePush "No ref updates to synchronize"
   exit 0
 fi
 
@@ -68,11 +128,17 @@ for remote in $(git remote); do
     continue
   fi
 
-  echo "[pre-push] Syncing to remote '$remote'..."
+  log_info PrePush "Starting to push refs to remote '${remote}'..."
   if ! HUSKY=0 git push --no-verify "$remote" "$@"; then
-    echo "[pre-push] Failed to push to remote '$remote'." >&2
+    log_error PrePush "Failed to push refs to remote '${remote}'"
     failed=1
+  else
+    log_ok PrePush "Synced refs to remote '${remote}'"
   fi
 done
+
+if [ "$failed" -eq 0 ]; then
+  log_ok PrePush "Finished synchronizing all secondary remotes"
+fi
 
 exit "$failed"

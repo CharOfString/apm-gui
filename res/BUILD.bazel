@@ -1,0 +1,24 @@
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+genrule(
+    name = "qrc_resources",
+    srcs = [
+        "interfaces/main.qml",
+        "interfaces/qmldir",
+        "resources.qrc",
+    ],
+    outs = ["qrc_resources.cc"],
+    cmd = "$(execpath @qt6//:rcc) --name resources $(execpath resources.qrc) -o $@",
+    tools = ["@qt6//:rcc"],
+)
+
+cc_library(
+    name = "resources",
+    srcs = [":qrc_resources"],
+    visibility = ["//src:__pkg__"],
+    deps = ["@qt6//:quick_controls2"],
+    alwayslink = True,
+)

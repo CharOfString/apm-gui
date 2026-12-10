@@ -1,0 +1,31 @@
+# Maintainer: CharOfString <root@charofstring.cc>
+
+pkgname=apm-gui
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='GUI frontend for Amber Package Manager.'
+arch=('x86_64' 'aarch64' 'loong64' 'riscv64')
+url='https://jihulab.com/CharOfString/apm-gui'
+license=('GPL-3.0-or-later')
+
+depends=(
+  'gcc-libs'
+  'glibc'
+  'gxtk7'
+  'qt6-base'
+  'qt6-declarative'
+)
+
+makedepends=('bazel' 'pkgconf')
+
+build() {
+  cd "$startdir/.."
+  bazel build --compilation_mode=opt //src:main
+}
+
+package() {
+  cd "$startdir/.."
+  install -Dm755 bazel-bin/src/main "$pkgdir/usr/bin/apm-gui"
+  install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+  install -Dm644 CHANGELOG "$pkgdir/usr/share/doc/$pkgname/CHANGELOG"
+}

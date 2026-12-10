@@ -1,0 +1,12 @@
+apm-gui (0.1.0-1) UNRELEASED; urgency=medium
+
+  * src/main.cc, src/main.qml, src/resources.qrc: Create empty GXTK7
+    GXMainWindow application entrypoint.
+  * MODULE.bazel, third_party/qt6/qt6_repo.bzl: Integrate system Qt 6
+    libraries and rcc into the Bazel build.
+  * NOTICE, COPYING: Add GPL-3.0-or-later licensing and third-party
+    compliance notices.
+  * debian/, arch/PKGBUILD, pre-bump: Add Debian and Arch Linux
+    packaging and version bump automation.
+
+ -- CharOfString <root@charofstring.cc>  Thu, 10 Dec 2026 14:51:28 -0600

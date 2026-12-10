@@ -1,0 +1,59 @@
+APM-GUI
+Copyright (C) 2026 CharOfString <root@charofstring.cc>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+See the COPYING file in the repository root for the full license text.
+
+================================================================================
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+================================================================================
+
+This project uses or depends on the following third-party components:
+
+1. GXTK7 (QtQuick.Controls.Gxde)
+   - Purpose: Qt Quick Controls style and window/UI components (GXMainWindow)
+   - Source: https://github.com/GXDE-OS/GXTK7
+   - Copyright:
+       Copyright (C) 2026 CharOfString <root@charofstring.cc>
+       Copyright (C) 2015, 2017 Deepin Technology Co., Ltd. / Deepin.Inc (assets)
+   - License: GPL-3.0-or-later (includes vendored QWindowKit under Apache-2.0)
+
+2. QWindowKit (used transitively via GXTK7)
+   - Purpose: Frameless window integration helper
+   - Source: https://github.com/stdware/qwindowkit
+   - Copyright:
+       Copyright (C) 2021-2023 wangwenx190 (Yuhang Zhao)
+       Copyright (C) 2023-2026 Stdware Collections (https://www.github.com/stdware)
+       Copyright (C) 2025-2027 Wing-summer (wingsummer)
+   - License: Apache-2.0
+
+3. Qt 6 (Qt6Core, Qt6Gui, Qt6Qml, Qt6Quick, Qt6QuickControls2)
+   - Purpose: Cross-platform C++ and Qt Quick application framework (linked
+     dynamically against system libraries)
+   - Source: https://www.qt.io/
+   - Copyright: Copyright (C) The Qt Company Ltd. and other contributors.
+   - License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+
+4. rules_cc
+   - Purpose: Bazel C++ build rules
+   - Source: https://github.com/bazelbuild/rules_cc
+   - Copyright: Copyright The Bazel Authors.
+   - License: Apache-2.0
+
+5. Husky (development tooling)
+   - Purpose: Git hooks management
+   - Source: https://github.com/typicode/husky
+   - Copyright: Copyright (c) 2021 typicode
+   - License: MIT

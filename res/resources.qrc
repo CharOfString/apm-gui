@@ -1,0 +1,10 @@
+<!--
+  Copyright (C) 2026 CharOfString <root@charofstring.cc>
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<RCC>
+  <qresource prefix="/qt/qml/Apm/Gui">
+    <file alias="qmldir">interfaces/qmldir</file>
+    <file alias="main.qml">interfaces/main.qml</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,10 @@
+2026-12-10  CharOfString  <root@charofstring.cc>
+
+	* src/main.cc, src/main.qml, src/resources.qrc: Create empty GXTK7
+	GXMainWindow application entrypoint.
+	* MODULE.bazel, third_party/qt6/qt6_repo.bzl: Integrate system Qt 6
+	libraries and rcc into the Bazel build.
+	* NOTICE, COPYING: Add GPL-3.0-or-later licensing and third-party
+	compliance notices.
+	* debian/, arch/PKGBUILD, pre-bump: Add Debian and Arch Linux
+	packaging and version bump automation.

@@ -1,6 +1,7 @@
 # --> Build systems
 # Bazel
 /bazel-*
+.clwb/*
 MODULE.bazel.lock
 
 # --> IDE
@@ -9,4 +10,16 @@ MODULE.bazel.lock
 
 # --> Tooling
 # NodeJS
-node_modules/
+node_modules/*
+
+# --> Packaging
+debian/.debhelper/
+debian/.bazel/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/apm-gui/
+arch/src/
+arch/pkg/
+arch/*.pkg.tar.*

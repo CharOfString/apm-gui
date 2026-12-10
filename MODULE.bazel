@@ -1,6 +1,12 @@
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 module(
     name = "apm_gui",
     version = "0.1.0",
 )
 
 bazel_dep(name = "rules_cc", version = "0.2.17")
+
+qt6_ext = use_extension("//third_party/qt6:qt6_repo.bzl", "qt6_ext")
+use_repo(qt6_ext, "qt6")

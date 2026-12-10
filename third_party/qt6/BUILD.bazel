@@ -1,0 +1,4 @@
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Package for Qt6 Bazel repository extension.

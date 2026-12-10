@@ -1,7 +1,14 @@
+# Copyright (C) 2026 CharOfString <root@charofstring.cc>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 
 cc_binary(
     name = "main",
     srcs = ["main.cc"],
     visibility = ["//visibility:public"],
+    deps = [
+        "//res:resources",
+        "@qt6//:quick_controls2",
+    ],
 )
