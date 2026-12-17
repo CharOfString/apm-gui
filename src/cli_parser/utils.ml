@@ -28,7 +28,16 @@ let rec fold_right (func: 'a -> 'b -> 'b) (acc: 'b) (lst: 'a list): 'b =
   | cur::remaining_lst -> func cur (fold_right func acc remaining_lst)
 
 (* Convert string to char list *)
-let rec char_of_string (str_in: str): char list =
-  let cat_char_to_lst (char_in: char) (acc: char list) =
-    char_in::acc
-  in fold_right cat_char_to_lst [] str_in
+let rec char_of_string (str_in: string): char list =
+  String.fold_right (fun c acc -> c :: acc) str_in []
+
+(* Checks if an element is in a list *)
+let rec is_in_list (target: 'a) (lst: 'a list): bool =
+  let check_current (cur: 'a) (remaining: 'a list): bool =
+    if cur = target
+    then true
+    else is_in_list cur remaining
+  in match lst with
+  | [] -> false
+  | head::tail -> check_current head tail
+  | _ -> false

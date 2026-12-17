@@ -63,3 +63,27 @@ let handle_ansi_escape_code (str_in: string): string =
       | _ -> handle_ansi_char next_pos
   in scan_text 0;
   Buffer.contents buffer_gen (* Buffer to string *)
+
+(* Validate the string if not empty, and only consists of pure letters,
+ * numbers, and (at your opinion) any special character you'd like to have
+ *)
+let validate_string (whitelisted_chars: char list) (str_in: string): bool =
+  let word_list = Utils.char_of_string(str_in) in
+  let check_ordinary (char_in: char): bool =
+    match char_in with
+    | 'a' .. 'z' -> true
+    | 'A' .. 'Z' -> true
+    | '0' .. '9' -> true
+    | _ -> false
+  in let check_extras (char_in: char): bool =
+    if Utils.is_in_list char_in whitelisted_chars
+    then true
+    else false
+  in let check_helper (char_in: char): bool =
+    (check_ordinary char_in) || (check_extras char_in)
+  in let rec rec_check (lst: char list): bool =
+    match lst with
+    | [] -> true
+    | head::tail -> (check_helper head) && (rec_check tail)
+    | _ -> false
+  in (str_in) <> "" && (rec_check word_list)

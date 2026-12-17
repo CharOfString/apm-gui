@@ -1,6 +1,6 @@
 OCAMLOPT = ocamlopt
 TARGET   = test
-SRC      = read_app_list.ml
+SRC      = utils.ml read_app_list.ml
 
 .PHONY: all run clean
 
