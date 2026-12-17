@@ -35,3 +35,7 @@ arch/*.pkg.tar.*
 *.cmx
 *.o
 src/cli_parser/test
+
+# ---> Private stuffs
+# CharOfString
+.charofstring/*
