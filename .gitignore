@@ -1,4 +1,4 @@
-# --> Build systems
+# ---> Build systems
 # Bazel
 /bazel-*
 .clwb/*
@@ -9,15 +9,15 @@ MODULE.bazel.lock
 /cmake-build-*/
 compile_commands.json
 
-# --> IDE
+# ---> IDE
 # CLion
 .idea/*
 
-# --> Tooling
+# ---> Tooling
 # NodeJS
 node_modules/*
 
-# --> Packaging
+# ---> Packaging
 debian/.debhelper/
 debian/.bazel/
 debian/debhelper-build-stamp
@@ -28,3 +28,10 @@ debian/apm-gui/
 arch/src/
 arch/pkg/
 arch/*.pkg.tar.*
+
+# ---> OCaml
+# Products
+*.cmi
+*.cmx
+*.o
+src/cli_parser/test

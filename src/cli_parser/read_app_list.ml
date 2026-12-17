@@ -26,3 +26,40 @@ type app_info = {
   candidate : string option;
   flags : int;
 }
+
+(* Define flags.
+ * You may freely bitwise XOR these flags due to how they are defined. e.g.:
+ * 1: 000001
+ * 2: 000010
+ * 1 XOR 2: 000011
+ *)
+let installed = 1
+let automatic = 2
+let upgradable = 4
+let local = 8
+let residual = 16
+let unknown = 32
+
+(* Strip ANSI escape code *)
+let handle_ansi_escape_code (str_in: string): string =
+  let str_len = String.length str_in in
+  let buffer_gen = Buffer.create str_len in
+  let rec scan_text (cur: int): unit =
+    let next_pos = cur + 1 in
+    if cur < str_len (* Not end of string *)
+    then
+      if str_in.[cur] = '\027' && next_pos < str_len && str_in.[next_pos] = '['
+      then handle_ansi_char (cur + 2) (* ANSI char hit! Skip '\027' and '[' *)
+      else (
+        Buffer.add_char buffer_gen str_in.[cur];
+        scan_text next_pos
+      )
+  and handle_ansi_char (cur: int): unit =
+    let next_pos = cur + 1 in
+    if cur < str_len (* Not end of string *)
+    then
+      match str_in.[cur] with
+      | '@' .. '~' -> scan_text next_pos
+      | _ -> handle_ansi_char next_pos
+  in scan_text 0;
+  Buffer.contents buffer_gen (* Buffer to string *)
